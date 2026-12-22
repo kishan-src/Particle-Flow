@@ -1,0 +1,505 @@
+@import "tailwindcss";
+
+:root {
+  --accent: #aa88ff;
+  --text: #dddddd;
+  --muted: #8a8a8a;
+  --chip: #1c1c1c;
+  --line: #2a2a2a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #000000;
+    color: var(--text);
+    font-family: "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.pf-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.pf-ui {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.pf-blend {
+  mix-blend-mode: plus-lighter;
+}
+
+.pf-scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.pf-scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.pf-brand {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+.pf-logo-mark {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.pf-logo-orbit {
+  transform-origin: 22px 22px;
+  animation: pf-spin 16s linear infinite;
+}
+
+.pf-logo-orbit-reverse {
+  transform-origin: 22px 22px;
+  animation: pf-spin-reverse 26s linear infinite;
+}
+
+@keyframes pf-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pf-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.pf-counter {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--line);
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pf-tags {
+  position: absolute;
+  top: 120px;
+  left: 24px;
+  width: 320px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.pf-chip {
+  background: var(--chip);
+  color: #cfcfcf;
+  padding: 5px 9px;
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-chip:hover {
+  background: #2c2c2c;
+  color: #ffffff;
+}
+
+.pf-chip:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pf-chip-active {
+  background: #e6e6e6;
+  color: #000000;
+}
+
+.pf-chip-active:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+.pf-list {
+  position: absolute;
+  top: 250px;
+  left: 24px;
+  bottom: 0;
+  width: 320px;
+  overflow-y: auto;
+  pointer-events: auto;
+  padding-bottom: 36px;
+}
+
+.pf-card {
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pf-card-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  text-transform: uppercase;
+}
+
+.pf-card-button:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.pf-thumb {
+  height: 160px;
+  width: 100%;
+  border-radius: 2px;
+  background: #0a0a0a;
+  overflow: hidden;
+  position: relative;
+}
+
+.pf-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 200ms ease, transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pf-card-button:hover .pf-thumb video {
+  transform: scale(1.02);
+}
+
+.pf-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.35;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95), 0 0 18px rgba(0, 0, 0, 0.9);
+}
+
+.pf-meta-left {
+  color: #ffffff;
+  white-space: pre-line;
+}
+
+.pf-meta-right {
+  color: var(--muted);
+  text-align: right;
+  white-space: pre-line;
+}
+
+.pf-about {
+  position: absolute;
+  right: 90px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 380px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.92), 0 0 22px rgba(0, 0, 0, 0.85);
+}
+
+.pf-about-block + .pf-about-block {
+  margin-top: 2.2em;
+}
+
+.pf-about h2 {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--accent);
+  margin: 0 0 1em 0;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+}
+
+.pf-about p {
+  margin: 0 0 1em 0;
+  text-align: justify;
+  color: var(--text);
+}
+
+.pf-about p:last-child {
+  margin-bottom: 0;
+}
+
+.pf-about ul {
+  margin: 0;
+  padding: 0;
+  list-style: inside disc;
+  color: var(--text);
+}
+
+.pf-about li {
+  margin: 2px 0;
+}
+
+.pf-about a {
+  display: block;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin: 4px 0;
+  pointer-events: auto;
+  transition: opacity 300ms ease;
+  width: fit-content;
+}
+
+.pf-about a:hover {
+  opacity: 0.7;
+}
+
+.pf-about a:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.pf-corner-controls {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.pf-control-btn {
+  background: #0a0a0a;
+  color: #cfcfcf;
+  border: 1px solid var(--line);
+  padding: 7px 12px;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.pf-control-btn:hover {
+  border-color: var(--accent);
+  color: #ffffff;
+  background: #141414;
+}
+
+.pf-control-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pf-control-btn-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #120f1c;
+}
+
+.pf-visualizer {
+  position: absolute;
+  right: 24px;
+  bottom: 66px;
+  background: #0a0a0a;
+  border: 1px solid var(--line);
+  padding: 8px 10px 9px;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pf-visualizer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+}
+
+.pf-mic-error {
+  position: absolute;
+  right: 24px;
+  bottom: 66px;
+  max-width: 320px;
+  border: 1px solid #4a2b3d;
+  background: #1a0f15;
+  color: #ff9bb8;
+  padding: 7px 10px;
+  font-size: 11px;
+  line-height: 1.3;
+  text-transform: none;
+  pointer-events: auto;
+}
+
+.pf-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--chip);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.pf-slider:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.pf-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 14px;
+  background: var(--accent);
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.pf-slider::-webkit-slider-thumb:hover {
+  background: #c5adff;
+}
+
+.pf-slider::-moz-range-thumb {
+  width: 12px;
+  height: 14px;
+  background: var(--accent);
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.pf-slider::-moz-range-thumb:hover {
+  background: #c5adff;
+}
+
+@media (max-width: 1100px) {
+  .pf-about {
+    right: 24px;
+    width: 320px;
+  }
+}
+
+@media (max-width: 760px) {
+  .pf-list,
+  .pf-tags {
+    display: none;
+  }
+
+  .pf-about {
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+    top: auto;
+    width: auto;
+    transform: none;
+  }
+
+  .pf-about p {
+    text-align: left;
+  }
+
+  .pf-corner-controls {
+    top: 78px;
+    left: 24px;
+    right: auto;
+    bottom: auto;
+    gap: 8px;
+  }
+
+  .pf-control-btn {
+    height: 40px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .pf-visualizer {
+    top: 126px;
+    left: 24px;
+    right: auto;
+    bottom: auto;
+  }
+
+  .pf-mic-error {
+    top: 126px;
+    right: 24px;
+    left: 24px;
+    bottom: auto;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-thumb video,
+  .pf-chip,
+  .pf-about a,
+  .pf-control-btn {
+    transition: none;
+  }
+
+  .pf-logo-orbit,
+  .pf-logo-orbit-reverse {
+    animation: none;
+  }
+}

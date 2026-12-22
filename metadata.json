@@ -1,0 +1,6 @@
+{
+  "name": "Particle Flow",
+  "description": "Particle Flow is a motion research (audio sync) studio: an open logbook of real-time rendering studies in particles, fluids and signed surfaces.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
